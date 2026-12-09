@@ -987,7 +987,7 @@ class ApiService {
     return checkSuccessCase(response);
   }
 
-  Future<UserModel?> me({bool logoutOnUnauthorized = true}) async {
+  Future<UserModel?> me({bool logoutOnUnauthorized = false}) async {
     var response = await handleResponse(
       await getRequest(APIRoutes.meURL),
       logoutOnUnauthorized: logoutOnUnauthorized,

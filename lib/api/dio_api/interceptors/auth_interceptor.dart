@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:nb_utils/nb_utils.dart';
 import '../../../utils/app_constants.dart';
 import '../../../utils/token_storage.dart';
-import '../../../main.dart';
 
 /// Interceptor to handle authentication and tenant context
 class AuthInterceptor extends Interceptor {
@@ -47,11 +46,7 @@ class AuthInterceptor extends Interceptor {
   void onError(DioException err, ErrorInterceptorHandler handler) {
     if (err.response?.statusCode == 401) {
       log('Auth Error (401): ${err.requestOptions.path}');
-      log('Token used: ${err.requestOptions.headers['Authorization']}');
       log('Tenant used: ${err.requestOptions.headers['X-Tenant-ID']}');
-      
-      // Handle unauthorized access by logging out
-      sharedHelper.logoutAlt();
     }
     super.onError(err, handler);
   }

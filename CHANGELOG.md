@@ -1,4 +1,9 @@
 # Changelog
+## [1.3.11] - 2026-12-09
+
+### Fixed
+- Prevent API 401 responses from automatically clearing the saved local login session. Signing out remains an explicit user action.
+
 ## [1.3.10] - 2026-11-04
 
 ### Fixed (CI/CD pipelines)

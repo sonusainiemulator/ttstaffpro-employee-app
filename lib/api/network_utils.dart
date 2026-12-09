@@ -215,7 +215,7 @@ Future<StreamedResponse> multipartRequestWithData(
 
 Future<ApiResponseModel?> handleResponse(
   Response response, {
-  bool logoutOnUnauthorized = true,
+  bool logoutOnUnauthorized = false,
 }) async {
   if (response.statusCode.isSuccessful()) {
     try {

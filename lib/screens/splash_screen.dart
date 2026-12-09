@@ -100,17 +100,12 @@ class _SplashScreenState extends State<SplashScreen> {
       if (getBoolAsync(isLoggedInPref) && getBoolAsync(isTrackingOnPref)) {
         const OfflineModeScreen().launch(context, isNewTask: true);
       } else {
-        //Logout user if token is expired
         if (e.toString().contains('Please login again')) {
-          log('Token expired');
-          if (getIsSaaSMode()) {
-            sharedHelper.logoutAlt();
-            if (!mounted) return;
-            const OrgChooseScreen().launch(context, isNewTask: true);
+          log('Server rejected the saved session; keeping local login state');
+          if (getBoolAsync(isLoggedInPref)) {
+            const NavigationScreen().launch(context, isNewTask: true);
           } else {
-            sharedHelper.logoutAlt();
-            if (!mounted) return;
-            const SettingUpScreen().launch(context, isNewTask: true);
+            const ServerUnreachableScreen().launch(context, isNewTask: true);
           }
         } else {
           const ServerUnreachableScreen().launch(context, isNewTask: true);

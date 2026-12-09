@@ -202,7 +202,7 @@ class SharedHelper {
 
   Future refreshAppSettings({
     bool refreshUser = true,
-    bool logoutOnUnauthorized = true,
+    bool logoutOnUnauthorized = false,
   }) async {
     var appSettings = await apiService.getAppSettings();
     if (appSettings != null) {
@@ -214,7 +214,7 @@ class SharedHelper {
     }
   }
 
-  Future refreshUserData({bool logoutOnUnauthorized = true}) async {
+  Future refreshUserData({bool logoutOnUnauthorized = false}) async {
     var user = await apiService.me(
       logoutOnUnauthorized: logoutOnUnauthorized,
     );
